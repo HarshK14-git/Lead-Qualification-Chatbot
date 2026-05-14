@@ -1,0 +1,188 @@
+[
+  {
+    "lead_info": {
+      "name": "Harsh Kumar",
+      "company": "Smartbridge India",
+      "requirement": "CRM software for sales team",
+      "budget": "5 lakh rupees",
+      "timeline": "within the next month",
+      "decision_maker": "yes",
+      "company_size": "100-150 employees"
+    },
+    "score": 80,
+    "category": "Hot Lead",
+    "summary": "Here's a concise 3-sentence sales qualification summary for Harsh Kumar:\n\nHarsh Kumar, a decision-maker at Smartbridge India, is seeking a CRM software for their sales team with a budget of 5 lakh rupees and a pressing timeline of implementation within the next month. With a company size of 100-150 employees, Smartbridge India presents a substantial opportunity for growth and optimization, aligning with the key benefits of our CRM solutions. This Hot Lead, scoring 80/100, demonstrates strong potential for conversion and warrants immediate attention to meet their needs and secure the sale.",
+    "followup_action": "Assign to senior sales executive immediately. Schedule a product demo call within 24 hours. Prepare a customized proposal based on their requirements.",
+    "timestamp": "2026-05-13 21:36:11"
+  },
+  {
+    "lead_info": {
+      "name": "Rahul Mehta",
+      "company": "Aarav Technologies",
+      "requirement": "AI Chatbot Integration",
+      "budget": "250000",
+      "timeline": "2 Months",
+      "decision_maker": "Yes",
+      "company_size": "Not provided"
+    },
+    "score": 62,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Rahul Mehta from Aarav Technologies scored 62/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Priya Sharma",
+      "company": "GreenLeaf Organics",
+      "requirement": "Social Media Marketing",
+      "budget": "80000",
+      "timeline": "1 Month",
+      "decision_maker": "No",
+      "company_size": "Not provided"
+    },
+    "score": 50,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Priya Sharma from GreenLeaf Organics scored 50/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Karan Verma",
+      "company": "Skyline Realtors",
+      "requirement": "CRM Development",
+      "budget": "400000",
+      "timeline": "3 Months",
+      "decision_maker": "Yes",
+      "company_size": "Not provided"
+    },
+    "score": 62,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Karan Verma from Skyline Realtors scored 62/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Sneha Kapoor",
+      "company": "Nova Fitness Studio",
+      "requirement": "Website Redesign",
+      "budget": "120000",
+      "timeline": "6 Weeks",
+      "decision_maker": "Yes",
+      "company_size": "Not provided"
+    },
+    "score": 60,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Sneha Kapoor from Nova Fitness Studio scored 60/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Ankit Jain",
+      "company": "EduSpark Academy",
+      "requirement": "Lead Qualification Chatbot",
+      "budget": "300000",
+      "timeline": "2.5 Months",
+      "decision_maker": "No",
+      "company_size": "Not provided"
+    },
+    "score": 40,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Ankit Jain from EduSpark Academy scored 40/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Ritika Singh",
+      "company": "TechNova Solutions",
+      "requirement": "Cloud Migration",
+      "budget": "650000",
+      "timeline": "4 Months",
+      "decision_maker": "Yes",
+      "company_size": "Not provided"
+    },
+    "score": 60,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Ritika Singh from TechNova Solutions scored 60/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Varun Malhotra",
+      "company": "UrbanStyle Fashion",
+      "requirement": "E-commerce Mobile App",
+      "budget": "500000",
+      "timeline": "5 Months",
+      "decision_maker": "Yes",
+      "company_size": "Not provided"
+    },
+    "score": 60,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Varun Malhotra from UrbanStyle Fashion scored 60/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Neha Arora",
+      "company": "FinEdge Consulting",
+      "requirement": "Data Analytics Dashboard",
+      "budget": "220000",
+      "timeline": "2 Months",
+      "decision_maker": "No",
+      "company_size": "Not provided"
+    },
+    "score": 42,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Neha Arora from FinEdge Consulting scored 42/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Dr. Amit Gupta",
+      "company": "MediCare Plus",
+      "requirement": "Hospital Management Software",
+      "budget": "800000",
+      "timeline": "6 Months",
+      "decision_maker": "Yes",
+      "company_size": "Not provided"
+    },
+    "score": 55,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Dr. Amit Gupta from MediCare Plus scored 55/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  },
+  {
+    "lead_info": {
+      "name": "Sonal Bhatia",
+      "company": "TravelNest Holidays",
+      "requirement": "SEO Optimization",
+      "budget": "90000",
+      "timeline": "1.5 Months",
+      "decision_maker": "No",
+      "company_size": "Not provided"
+    },
+    "score": 40,
+    "category": "Warm Lead",
+    "followup_action": "Add to nurturing campaign. Send product brochure and case studies. Schedule a follow-up call within 3 to 5 business days.",
+    "summary": "Sonal Bhatia from TravelNest Holidays scored 40/100 and is classified as a Warm Lead.",
+    "timestamp": "2026-05-13 21:38:06",
+    "source": "excel_upload"
+  }
+]

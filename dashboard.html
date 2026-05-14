@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LeadIQ — Analytics Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Figtree:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#060912;--s1:#0c1020;--s2:#111827;--s3:#1a2235;
+  --border:#1e2d45;--border2:#243050;
+  --blue:#3b82f6;--blue2:#60a5fa;
+  --hot:#f97316;--hot-bg:rgba(249,115,22,.1);--hot-b:rgba(249,115,22,.25);
+  --warm:#eab308;--warm-bg:rgba(234,179,8,.1);--warm-b:rgba(234,179,8,.25);
+  --cold:#38bdf8;--cold-bg:rgba(56,189,248,.1);--cold-b:rgba(56,189,248,.25);
+  --green:#22c55e;--text:#e2e8f0;--muted:#64748b;--dim:#334155;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:var(--bg);color:var(--text);font-family:'Figtree',sans-serif;min-height:100%;}
+body{min-height:100vh;}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:40px 40px;opacity:.25;pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:0 24px 60px;}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,9,18,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:60px;margin:0 -24px;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--blue),#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 20px rgba(59,130,246,.3);}
+.brand-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.brand-tag{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.header-actions{display:flex;align-items:center;gap:10px;}
+.back-btn,.clear-btn,.refresh-btn{padding:7px 14px;border-radius:9px;font-size:12px;font-weight:500;font-family:'Figtree',sans-serif;cursor:pointer;border:1px solid var(--border);transition:all .2s;text-decoration:none;display:inline-block;}
+.back-btn{background:var(--s2);color:var(--muted);}
+.back-btn:hover{color:var(--text);border-color:var(--blue);}
+.refresh-btn{background:var(--s2);color:var(--muted);}
+.refresh-btn:hover{color:var(--text);border-color:var(--blue);}
+.clear-btn{background:rgba(239,68,68,.08);color:#ef4444;border-color:rgba(239,68,68,.2);}
+.clear-btn:hover{background:rgba(239,68,68,.15);}
+
+/* PAGE TITLE */
+.page-head{padding:28px 0 24px;}
+.page-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.5px;}
+.page-title span{background:linear-gradient(135deg,var(--blue2),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.page-sub{font-size:13px;color:var(--muted);margin-top:6px;}
+
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px;}
+.stat{background:var(--s1);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;}
+.stat:hover{transform:translateY(-2px);border-color:var(--border2);}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.stat.total::before{background:linear-gradient(90deg,var(--blue),#7c3aed);}
+.stat.hot-s::before{background:var(--hot);}
+.stat.warm-s::before{background:var(--warm);}
+.stat.cold-s::before{background:var(--cold);}
+.stat.avg-s::before{background:var(--green);}
+.stat.conv-s::before{background:#a78bfa;}
+.stat-num{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;line-height:1;margin-bottom:4px;}
+.stat-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.stat.total .stat-num{color:var(--blue2);}
+.stat.hot-s .stat-num{color:var(--hot);}
+.stat.warm-s .stat-num{color:var(--warm);}
+.stat.cold-s .stat-num{color:var(--cold);}
+.stat.avg-s .stat-num{color:var(--green);}
+.stat.conv-s .stat-num{color:#a78bfa;}
+
+/* CHARTS ROW */
+.charts-row{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:16px;margin-bottom:24px;}
+.chart-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+.chart-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px;}
+.chart-sub{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.chart-wrap{position:relative;}
+
+/* FILTER + TABLE */
+.table-section{background:var(--s1);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.table-toolbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);gap:12px;}
+.table-toolbar-left{display:flex;align-items:center;gap:10px;}
+.section-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.count-badge{background:var(--s3);border:1px solid var(--border2);border-radius:6px;padding:3px 10px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--muted);}
+.search-box{background:var(--s2);border:1px solid var(--border2);border-radius:9px;padding:8px 14px;color:var(--text);font-family:'Figtree',sans-serif;font-size:13px;outline:none;width:220px;transition:border-color .2s;}
+.search-box:focus{border-color:var(--blue);}
+.search-box::placeholder{color:var(--dim);}
+.filter-btns{display:flex;gap:6px;}
+.filter-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-family:'Figtree',sans-serif;cursor:pointer;transition:all .2s;}
+.filter-btn:hover{color:var(--text);}
+.filter-btn.active-all{background:var(--s3);color:var(--text);border-color:var(--border2);}
+.filter-btn.active-hot{background:var(--hot-bg);color:var(--hot);border-color:var(--hot-b);}
+.filter-btn.active-warm{background:var(--warm-bg);color:var(--warm);border-color:var(--warm-b);}
+.filter-btn.active-cold{background:var(--cold-bg);color:var(--cold);border-color:var(--cold-b);}
+
+.t-head{display:grid;grid-template-columns:2fr 1.5fr 1.2fr 1.2fr 90px 110px 1.5fr;padding:10px 20px;background:var(--s2);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-family:'JetBrains Mono',monospace;border-bottom:1px solid var(--border);}
+.t-row{display:grid;grid-template-columns:2fr 1.5fr 1.2fr 1.2fr 90px 110px 1.5fr;padding:13px 20px;border-bottom:1px solid var(--border);font-size:13px;align-items:center;transition:background .15s;animation:rowIn .2s ease both;}
+@keyframes rowIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:translateX(0)}}
+.t-row:hover{background:var(--s2);}
+.t-row:last-child{border-bottom:none;}
+.src-badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:10px;font-family:'JetBrains Mono',monospace;background:var(--s3);color:var(--muted);border:1px solid var(--border2);}
+.src-badge.excel{background:rgba(34,197,94,.08);color:var(--green);border-color:rgba(34,197,94,.2);}
+.cat-pill{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+.cat-pill.hot{background:var(--hot-bg);color:var(--hot);border:1px solid var(--hot-b);}
+.cat-pill.warm{background:var(--warm-bg);color:var(--warm);border:1px solid var(--warm-b);}
+.cat-pill.cold{background:var(--cold-bg);color:var(--cold);border:1px solid var(--cold-b);}
+.score-cell{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;}
+.score-cell.hot{color:var(--hot);}
+.score-cell.warm{color:var(--warm);}
+.score-cell.cold{color:var(--cold);}
+
+.empty-table{padding:60px;text-align:center;color:var(--dim);}
+.empty-table .ico{font-size:36px;opacity:.3;display:block;margin-bottom:12px;}
+.loading-row{padding:40px;text-align:center;color:var(--muted);font-size:13px;}
+
+.ts-cell{font-size:11px;color:var(--dim);font-family:'JetBrains Mono',monospace;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-icon">📊</div>
+    <div>
+      <div class="brand-name">LeadIQ Dashboard</div>
+      <div class="brand-tag">Analytics Overview</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+    <button class="clear-btn" onclick="clearLeads()">🗑 Clear All</button>
+    <a href="index.html" class="back-btn">← Back to Chatbot</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="page-head">
+    <div class="page-title">Lead Pipeline <span>Analytics</span></div>
+    <div class="page-sub" id="lastUpdated">Loading...</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat total"><div class="stat-num" id="sTotal">0</div><div class="stat-lbl">Total Leads</div></div>
+    <div class="stat hot-s"><div class="stat-num" id="sHot">0</div><div class="stat-lbl">Hot 🔥</div></div>
+    <div class="stat warm-s"><div class="stat-num" id="sWarm">0</div><div class="stat-lbl">Warm 🌤</div></div>
+    <div class="stat cold-s"><div class="stat-num" id="sCold">0</div><div class="stat-lbl">Cold ❄️</div></div>
+    <div class="stat avg-s"><div class="stat-num" id="sAvg">0</div><div class="stat-lbl">Avg Score</div></div>
+    <div class="stat conv-s"><div class="stat-num" id="sConv">0%</div><div class="stat-lbl">Hot Rate</div></div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <div class="chart-title">Category Split</div>
+      <div class="chart-sub">Hot / Warm / Cold distribution</div>
+      <div class="chart-wrap" style="height:180px;">
+        <canvas id="donutChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Score Distribution</div>
+      <div class="chart-sub">Number of leads per score range</div>
+      <div class="chart-wrap" style="height:180px;">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Lead Source</div>
+      <div class="chart-sub">Chat vs Excel upload</div>
+      <div class="chart-wrap" style="height:180px;">
+        <canvas id="sourceChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-section">
+    <div class="table-toolbar">
+      <div class="table-toolbar-left">
+        <div class="section-title">All Leads</div>
+        <div class="count-badge" id="countBadge">0 leads</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <input class="search-box" id="searchBox" placeholder="🔍 Search name or company..." oninput="filterTable()"/>
+        <div class="filter-btns">
+          <button class="filter-btn active-all" onclick="setFilter('all',this)">All</button>
+          <button class="filter-btn" onclick="setFilter('hot',this)">🔥 Hot</button>
+          <button class="filter-btn" onclick="setFilter('warm',this)">🌤 Warm</button>
+          <button class="filter-btn" onclick="setFilter('cold',this)">❄️ Cold</button>
+        </div>
+      </div>
+    </div>
+    <div class="t-head">
+      <div>Name · Company</div><div>Requirement</div><div>Budget</div>
+      <div>Timeline</div><div>Score</div><div>Category</div><div>Date · Source</div>
+    </div>
+    <div id="tableBody"><div class="loading-row">Loading leads...</div></div>
+  </div>
+</div>
+
+<script>
+Chart.defaults.color='#64748b';
+Chart.defaults.borderColor='#1e2d45';
+Chart.defaults.font.family="'JetBrains Mono',monospace";
+
+let allLeads=[],activeFilter='all';
+let donut,bar,source;
+
+function animateNum(el,target,suffix=''){
+  let cur=0,steps=40,inc=target/steps;
+  const t=setInterval(()=>{
+    cur=Math.min(cur+inc,target);
+    el.textContent=Number.isInteger(target)?Math.round(cur)+(suffix):cur.toFixed(1)+(suffix);
+    if(cur>=target)clearInterval(t);
+  },20);
+}
+
+function buildDonut(hot,warm,cold){
+  if(donut)donut.destroy();
+  donut=new Chart(document.getElementById('donutChart'),{
+    type:'doughnut',
+    data:{
+      labels:['Hot','Warm','Cold'],
+      datasets:[{
+        data:[hot,warm,cold],
+        backgroundColor:['rgba(249,115,22,.7)','rgba(234,179,8,.7)','rgba(56,189,248,.7)'],
+        borderColor:['#f97316','#eab308','#38bdf8'],
+        borderWidth:2,hoverOffset:8
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{padding:12,font:{size:11}}}},
+      cutout:'65%'
+    }
+  });
+}
+
+function buildBar(leads){
+  if(bar)bar.destroy();
+  const ranges=['0–20','21–40','41–60','61–80','81–100'];
+  const counts=[0,0,0,0,0];
+  leads.forEach(l=>{
+    const s=l.score||0;
+    if(s<=20)counts[0]++;else if(s<=40)counts[1]++;
+    else if(s<=60)counts[2]++;else if(s<=80)counts[3]++;else counts[4]++;
+  });
+  bar=new Chart(document.getElementById('barChart'),{
+    type:'bar',
+    data:{
+      labels:ranges,
+      datasets:[{
+        label:'Leads',data:counts,
+        backgroundColor:['rgba(56,189,248,.6)','rgba(56,189,248,.6)','rgba(234,179,8,.6)','rgba(249,115,22,.6)','rgba(249,115,22,.8)'],
+        borderColor:['#38bdf8','#38bdf8','#eab308','#f97316','#f97316'],
+        borderWidth:2,borderRadius:8,
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        y:{grid:{color:'rgba(30,45,69,.8)'},ticks:{stepSize:1}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+}
+
+function buildSource(leads){
+  if(source)source.destroy();
+  const chat=leads.filter(l=>l.source!=='excel_upload').length;
+  const excel=leads.filter(l=>l.source==='excel_upload').length;
+  source=new Chart(document.getElementById('sourceChart'),{
+    type:'doughnut',
+    data:{
+      labels:['Chat Bot','Excel Upload'],
+      datasets:[{
+        data:[chat,excel],
+        backgroundColor:['rgba(59,130,246,.7)','rgba(34,197,94,.7)'],
+        borderColor:['#3b82f6','#22c55e'],
+        borderWidth:2,hoverOffset:8
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{padding:12,font:{size:11}}}},
+      cutout:'65%'
+    }
+  });
+}
+
+function renderTable(leads){
+  const body=document.getElementById('tableBody');
+  document.getElementById('countBadge').textContent=`${leads.length} lead${leads.length!==1?'s':''}`;
+  if(!leads.length){
+    body.innerHTML=`<div class="empty-table"><span class="ico">📭</span>No leads found. Go qualify some leads!</div>`;
+    return;
+  }
+  body.innerHTML=[...leads].reverse().map(l=>{
+    const i=l.lead_info||{};
+    const cc=l.category.includes('Hot')?'hot':l.category.includes('Warm')?'warm':'cold';
+    const src=l.source==='excel_upload'?'excel':'chat';
+    const ts=l.timestamp?l.timestamp.split(' ')[0]:'—';
+    return `<div class="t-row">
+      <div><div style="font-weight:500">${i.name||'—'}</div><div style="font-size:11px;color:var(--muted)">${i.company||'—'}</div></div>
+      <div style="font-size:12px;color:var(--muted)">${(i.requirement||'—').substring(0,30)}${(i.requirement||'').length>30?'...':''}</div>
+      <div style="font-size:12px">${i.budget||'—'}</div>
+      <div style="font-size:12px">${i.timeline||'—'}</div>
+      <div><span class="score-cell ${cc}">${l.score}</span></div>
+      <div><span class="cat-pill ${cc}">${l.category}</span></div>
+      <div><div class="ts-cell">${ts}</div><span class="src-badge ${src}">${src}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.className='filter-btn');
+  btn.className=`filter-btn active-${f}`;
+  filterTable();
+}
+
+function filterTable(){
+  const q=document.getElementById('searchBox').value.toLowerCase();
+  let leads=allLeads.filter(l=>{
+    const i=l.lead_info||{};
+    const matchSearch=!q||(i.name||'').toLowerCase().includes(q)||(i.company||'').toLowerCase().includes(q);
+    const matchFilter=activeFilter==='all'||
+      (activeFilter==='hot'&&l.category.includes('Hot'))||
+      (activeFilter==='warm'&&l.category.includes('Warm'))||
+      (activeFilter==='cold'&&l.category.includes('Cold'));
+    return matchSearch&&matchFilter;
+  });
+  renderTable(leads);
+}
+
+async function loadData(){
+  try{
+    const r=await fetch('http://127.0.0.1:5000/leads');
+    const d=await r.json();
+    allLeads=d.leads||[];
+    const s=d.stats||{};
+
+    // Animate stats
+    animateNum(document.getElementById('sTotal'),s.total||0);
+    animateNum(document.getElementById('sHot'),s.hot||0);
+    animateNum(document.getElementById('sWarm'),s.warm||0);
+    animateNum(document.getElementById('sCold'),s.cold||0);
+    animateNum(document.getElementById('sAvg'),s.avg_score||0);
+    document.getElementById('sConv').textContent=(s.conversion_rate||0)+'%';
+    document.getElementById('lastUpdated').textContent=`Last updated: ${new Date().toLocaleTimeString()} · ${allLeads.length} total leads`;
+
+    buildDonut(s.hot||0,s.warm||0,s.cold||0);
+    buildBar(allLeads);
+    buildSource(allLeads);
+    filterTable();
+  }catch(e){
+    document.getElementById('tableBody').innerHTML=`<div class="empty-table"><span class="ico">❌</span>Cannot connect. Make sure python app.py is running!</div>`;
+  }
+}
+
+async function clearLeads(){
+  if(!confirm('Clear ALL leads? This cannot be undone.'))return;
+  await fetch('http://127.0.0.1:5000/leads/clear',{method:'DELETE'});
+  await loadData();
+}
+
+window.onload=loadData;
+</script>
+</body>
+</html>
